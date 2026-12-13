@@ -29,7 +29,7 @@ class BooklyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) {
-            return NewestBookCubit(getIt.get<HomeRepoImple>());
+            return NewestBookCubit(getIt.get<HomeRepoImple>())..fetchNewestBooks();
           },
         ),
       ],

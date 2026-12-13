@@ -10,6 +10,7 @@ class HomeViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
       slivers: [
         SliverList(
           delegate: SliverChildListDelegate([
@@ -25,7 +26,10 @@ class HomeViewBody extends StatelessWidget {
                   SizedBox(
                     height: MediaQuery.of(context).size.height * 0.26,
                     //fetch featured books from api and display them in a list view
-                    child: FeatureListViewItemBuilder(),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 16),
+                      child: FeatureListViewItemBuilder(),
+                    ),
                   ),
                   SizedBox(height: 50),
                   Padding(

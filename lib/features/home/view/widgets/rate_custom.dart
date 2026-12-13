@@ -19,9 +19,10 @@ class RateCustomWidget extends StatelessWidget {
       children: [
         wantPrice
             ? Text(
-                '19.99 €',
+                'Free',
                 style: AppTextStyle.size20WhiteRegular.copyWith(
                   color: AppColors.white,
+                  fontWeight: FontWeight.bold
                 ),
               )
             : Container(),
