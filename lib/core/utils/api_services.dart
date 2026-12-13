@@ -6,7 +6,9 @@ class ApiServices {
   final Dio _dio;
   ApiServices(this._dio);
 
-  Future<Map<String, dynamic>> fetchNewsetBooks({
+
+
+  Future<Map<String, dynamic>> fetchNewestBooks({
     required String endPoint,
   }) async {
     Map<String, dynamic> queryParameters = {
@@ -19,6 +21,10 @@ class ApiServices {
     var responce = await _dio.get(
       '$_baseUrl$endPoint',
       queryParameters: queryParameters,
+      options: Options(
+        connectTimeout:Duration(minutes: 1) ,
+      )
+
     );
     // return BookModel.fromJson(responce.data);
     return responce.data;
@@ -35,6 +41,9 @@ class ApiServices {
     var responce = await _dio.get(
       '$_baseUrl$endPoint',
       queryParameters: queryParameters,
+      options: Options(
+        connectTimeout:Duration(minutes: 1) ,
+      )
     );
     // return BookModel.fromJson(responce.data);
     return responce.data;

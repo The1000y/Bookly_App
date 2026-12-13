@@ -9,20 +9,21 @@ abstract class AppRoutes {
   static final routers = GoRouter(
     routes: [
       GoRoute(
+
         path: AppStrings.splashView,
-        builder: (context, state) => SplashView(),
+        builder: (context, state) =>const SplashView(),
       ),
       GoRoute(
         path: AppStrings.homeView,
-        builder: (context, state) => HomeView(),
+        builder: (context, state) =>const HomeView(),
       ),
       GoRoute(
         path: AppStrings.detailsView,
-        builder: (context, state) => DetailsView(),
+        builder: (context, state) =>const DetailsView(),
       ),
       GoRoute(
         path: AppStrings.searchView,
-        builder: (context, state) => SearchView(),
+        builder: (context, state) =>const SearchView(),
       ),
     ],
   );

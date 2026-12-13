@@ -2,12 +2,12 @@ import 'package:dio/dio.dart';
 
 sealed class Failure {
   final String errorMessage;
-
   const Failure(this.errorMessage);
 }
 
 class ServerFailure extends Failure {
   ServerFailure(super.errorMessage);
+
   factory ServerFailure.fromDioException(DioException dioException) {
     switch (dioException.type) {
       case DioExceptionType.connectionTimeout:

@@ -12,7 +12,7 @@ class HomeRepoImple implements HomeRepo {
   @override
   Future<Either<Failure, List<BookModel>>> fetchNewestBooks() async {
     try {
-      var data = await apiServices.fetchNewsetBooks(endPoint: 'volumes');
+      var data = await apiServices.fetchNewestBooks(endPoint: 'volumes');
       var result = (data['items'] as List).map((element) {
         return BookModel.fromJson(element);
       }).toList();

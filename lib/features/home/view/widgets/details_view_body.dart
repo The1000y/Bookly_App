@@ -16,7 +16,7 @@ class DetailsViewBody extends StatelessWidget {
         children: [
           CustomDetailsAppBar(),
           SizedBox(height: MediaQuery.of(context).size.height * 0.02),
-          FeatureItemListView(width: 0.5, height: 0.31, wantIconPlay: false),
+          FeatureItemListView(width: 0.5, height: 0.31, wantIconPlay: false,image: 'https://cdn2.penguin.com.au/covers/original/9781302951757.jpg',),
           SizedBox(height: 28),
           Text('The Jungle Book', style: AppTextStyle.size30GrayRegular),
           SizedBox(height: 7),

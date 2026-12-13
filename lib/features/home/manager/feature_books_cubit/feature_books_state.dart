@@ -4,7 +4,9 @@ sealed class FeatureBooksState extends Equatable {
   const FeatureBooksState();
 
   @override
-  List<Object> get props => [];
+  List<Object> get props => [
+    
+  ];
 }
 
 final class FeatureBooksInitial extends FeatureBooksState {}

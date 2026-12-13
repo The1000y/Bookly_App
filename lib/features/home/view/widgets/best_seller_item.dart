@@ -13,7 +13,7 @@ class BestSellerItem extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        FeatureItemListView(width: 0.29, height: 0.2, wantIconPlay: false),
+        FeatureItemListView(width: 0.29, height: 0.2, wantIconPlay: false,image: 'https://cdn2.penguin.com.au/covers/original/9781302951757.jpg',),
         SizedBox(width: 30),
         Expanded(
           child: Column(
