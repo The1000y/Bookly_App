@@ -35,7 +35,7 @@ class BestSellerListView extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 20),
                   child: GestureDetector(
                     onTap: () {
-                      GoRouter.of(context).push(AppStrings.detailsView);
+                      GoRouter.of(context).push(AppStrings.detailsView , extra: book);
                     },
                     child: BestSellerItem(bookModel: book),
                   ),

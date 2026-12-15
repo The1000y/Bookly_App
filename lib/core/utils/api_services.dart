@@ -48,4 +48,24 @@ class ApiServices {
     // return BookModel.fromJson(responce.data);
     return responce.data;
   }
+  Future<Map<String, dynamic>> fetchRelatedBooks({
+    required String endPoint,
+  }) async {
+    Map<String, dynamic> queryParameters = {
+      'q': 'Programming',
+      'key': AppStrings.apiKey,
+      'orderBy' : 'relevance'
+
+    };
+
+    var responce = await _dio.get(
+      '$_baseUrl$endPoint',
+      queryParameters: queryParameters,
+      options: Options(
+        connectTimeout:Duration(minutes: 1) ,
+      )
+    );
+    // return BookModel.fromJson(responce.data);
+    return responce.data;
+  }
 }

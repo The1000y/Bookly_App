@@ -1,3 +1,4 @@
+import 'package:bookly_app/core/constants/app_strings.dart';
 import 'package:bookly_app/core/constants/app_text_style.dart';
 import 'package:bookly_app/core/utils/app_shimmer.dart';
 import 'package:bookly_app/core/utils/shimmer_box.dart';
@@ -5,6 +6,7 @@ import 'package:bookly_app/features/home/manager/feature_books_cubit/feature_boo
 import 'package:bookly_app/features/home/view/widgets/feature_item_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 
 class FeatureListViewItemBuilder extends StatelessWidget {
@@ -43,12 +45,20 @@ class FeatureListViewItemBuilder extends StatelessWidget {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: const EdgeInsets.only(right: 18),
-                  child: FeatureItemListView(
-                    width: 0.39,
-                    wantIconPlay: true,
-                    image:
-                        state.books[index].volumeInfo!.imageLinks?.thumbnail ??
-                        'https://cdn2.penguin.com.au/covers/original/9781302951757.jpg',
+                  child: InkWell(
+                    onTap: () {
+                      GoRouter.of(context).push(
+                        AppStrings.detailsView,
+                        extra: state.books[index],
+                      );
+                    },
+                    child: FeatureItemListView(
+                      width: 0.39,
+                      wantIconPlay: true,
+                      image:
+                          state.books[index].volumeInfo!.imageLinks?.thumbnail ??
+                          'https://cdn2.penguin.com.au/covers/original/9781302951757.jpg',
+                    ),
                   ),
                 );
               },
